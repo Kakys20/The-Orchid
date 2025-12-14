@@ -106,8 +106,11 @@
 
             <div class="flex justify-end">
                 <a href="{{ route('invoices.index') }}"
-                   class="px-4 py-2 border rounded-md text-sm">
-                    Volver al listado de facturas
+                   class="px-4 py-2 rounded-md text-sm font-medium
+                        bg-gray-100 text-gray-700
+                        hover:bg-gray-200 hover:text-gray-900
+                        border border-gray-300">
+                    ← Volver al listado
                 </a>
             </div>
         </div>

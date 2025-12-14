@@ -20,7 +20,7 @@ return new class extends Migration
                 ->constrained('customers')
                 ->onDelete('cascade');            
             $table->date('check_in_date');
-            $table->date('check_out_Date');
+            $table->date('check_out_date');
             $table->decimal('base_price', 10, 2)->default(0);
             $table->enum('status', ['pending', 'confirmed', 'cancelled', 'completed'])
                 ->default('pending');

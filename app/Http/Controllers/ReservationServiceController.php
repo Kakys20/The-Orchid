@@ -16,12 +16,26 @@ class ReservationServiceController extends Controller
             'quantity'   => ['required', 'integer', 'min:1'],
         ]);
 
-        // Añade o actualiza la fila en la tabla pivote reservation_service
-        $reservation->services()->syncWithoutDetaching([
-            $validated['service_id'] => [
-                'quantity' => $validated['quantity'],
-            ],
-        ]);
+        $serviceId = (int) $validated['service_id'];
+        $qtyToAdd  = (int) $validated['quantity'];
+
+        
+        $existing = $reservation->services()
+            ->where('services.id', $serviceId)
+            ->first();
+
+        if ($existing) {
+            $currentQty = (int) ($existing->pivot->quantity ?? 0);
+            $newQty = $currentQty + $qtyToAdd;
+
+            $reservation->services()->updateExistingPivot($serviceId, [
+                'quantity' => $newQty,
+            ]);
+        } else {
+            $reservation->services()->attach($serviceId, [
+                'quantity' => $qtyToAdd,
+            ]);
+        }
 
         return redirect()
             ->route('reservations.edit', $reservation)
